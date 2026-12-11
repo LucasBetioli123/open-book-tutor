@@ -1,0 +1,17 @@
+# gold: section ids that contain the answer. Empty gold = question not covered by the course (should abstain).
+questions:
+  - {id: q01, question: "Why should I report the median instead of the mean for hospital length of stay?", gold: [03-descriptive-statistics#mean-and-median]}
+  - {id: q02, question: "What is data leakage and how does scaling before splitting cause it?", gold: [04-model-evaluation#data-leakage]}
+  - {id: q03, question: "Is accuracy a good metric when 95% of exams are normal?", gold: [04-model-evaluation#metrics-for-classification]}
+  - {id: q04, question: "How does 5-fold cross-validation work?", gold: [05-overfitting-and-validation#k-fold-cross-validation]}
+  - {id: q05, question: "A patient has several exams. How should I split the data?", gold: [05-overfitting-and-validation#grouped-and-temporal-validation, 04-model-evaluation#data-leakage]}
+  - {id: q06, question: "How do I count missing values per column in a DataFrame?", gold: [02-pandas#missing-values]}
+  - {id: q07, question: "What is the difference between a list and a dictionary?", gold: [01-python-for-data#lists-and-dictionaries]}
+  - {id: q08, question: "How can I tell if my model is overfitting and what can I do about it?", gold: [05-overfitting-and-validation#overfitting, 05-overfitting-and-validation#how-to-reduce-overfitting]}
+  - {id: q09, question: "What rule is used to flag outliers with the IQR?", gold: [03-descriptive-statistics#outliers]}
+  - {id: q10, question: "Difference between MAE and RMSE?", gold: [04-model-evaluation#metrics-for-regression]}
+  - {id: q11, question: "Why are NumPy operations faster than Python loops?", gold: [01-python-for-data#numpy-arrays]}
+  - {id: q12, question: "Does correlation between two variables prove that one causes the other?", gold: [03-descriptive-statistics#correlation]}
+  - {id: q13, question: "What does an inner join keep when merging two tables?", gold: [02-pandas#joining-tables]}
+  - {id: q14, question: "Can I use the test set to choose the tree depth?", gold: [05-overfitting-and-validation#choosing-hyperparameters]}
+  - {id: q15, question: "How do I train a transformer with LoRA on a GPU cluster?", gold: []}
