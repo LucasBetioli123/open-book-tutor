@@ -6,7 +6,10 @@
 each answer. Every sentence carries its source, and when the course doesn't cover the question, the tutor says so
 instead of guessing.
 
-![Open Book Tutor: a question, the answer with numbered citations and the course sections it came from](docs/screen.png)
+**[Open the live demo](https://lucasbetioli123.github.io/open-book-tutor/)** and pick a question, nothing to install. It replays 15 answers recorded from the agents
+running on a local model, including the one it got wrong.
+
+[![Open Book Tutor: a question, the answer with numbered citations and the course sections it came from](docs/screen.png)](https://lucasbetioli123.github.io/open-book-tutor/)
 
 Built with LangGraph, ready for LangSmith tracing and exposed as an MCP server, so other tools (Claude Desktop, an IDE,
 another agent) can use it.

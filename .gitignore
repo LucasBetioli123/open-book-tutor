@@ -3,5 +3,4 @@ __pycache__/
 .venv/
 .env
 .pytest_cache/
-evals/report.json
 build/

@@ -49,7 +49,7 @@ async def answer_metrics(questions) -> dict:
             ok = out["status"] == "answered" and bool(set(out["citations"] or []) & set(q["gold"]))
         else:
             ok = out["status"] == "abstained"
-        rows.append({"id": q["id"], "ok": ok, **out})
+        rows.append({"id": q["id"], "question": q["question"], "ok": ok, **out})
         print(f"{q['id']}  ok={ok}  status={out['status']}  rewrites={out['rewrites']}")
     return {"accuracy": round(sum(r["ok"] for r in rows) / len(rows), 3), "rows": rows}
 

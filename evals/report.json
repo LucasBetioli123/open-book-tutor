@@ -1,0 +1,720 @@
+{
+  "retrieval": {
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "MRR": 1.0,
+    "n": 14
+  },
+  "answers": {
+    "accuracy": 0.933,
+    "rows": [
+      {
+        "id": "q01",
+        "question": "Why should I report the median instead of the mean for hospital length of stay?",
+        "ok": true,
+        "answer": "You should report the median instead of the mean for hospital length of stay because the median is robust to outliers, while the mean can be heavily influenced by very long stays [1]. For skewed data like hospital length of stay, the median provides a more accurate representation of typical length of stay [1].",
+        "status": "answered",
+        "citations": [
+          "03-descriptive-statistics#mean-and-median"
+        ],
+        "queries": [
+          "Why is the median less affected by outliers than the mean?",
+          "How do outliers impact hospital length of stay data?",
+          "What are the advantages of using median over mean in medical data?"
+        ],
+        "rewrites": 1,
+        "sources": [
+          {
+            "n": 1,
+            "id": "03-descriptive-statistics#mean-and-median",
+            "title": "Lesson 3 - Descriptive statistics > Mean and median",
+            "text": "The mean is the sum of the values divided by how many there are. The median is the middle value after sorting. The median is robust to outliers: one very large value can move the mean a lot but barely changes the median. For skewed data, such as income or hospital length of stay, report the median.",
+            "score": 15.23
+          },
+          {
+            "n": 2,
+            "id": "03-descriptive-statistics#spread",
+            "title": "Lesson 3 - Descriptive statistics > Spread",
+            "text": "Variance measures how far values are from the mean, on average, in squared units. The standard deviation is the square root of the variance, so it is in the same unit as the data. The interquartile range (IQR) is the difference between the 75th and the 25th percentiles and, like the median, is robust to outliers.",
+            "score": 4.18
+          },
+          {
+            "n": 3,
+            "id": "03-descriptive-statistics#visualizing-distributions",
+            "title": "Lesson 3 - Descriptive statistics > Visualizing distributions",
+            "text": "A histogram shows how values are distributed. A box plot summarizes median, quartiles and outliers in one figure and is useful to compare groups side by side.",
+            "score": 3.46
+          },
+          {
+            "n": 4,
+            "id": "02-pandas#grouping-and-aggregation",
+            "title": "Lesson 2 - Working with tables in pandas > Grouping and aggregation",
+            "text": "`groupby` splits the table into groups, applies a function and combines the result. For example `df.groupby(\"sex\")[\"weight\"].mean()` returns the mean weight for each sex. Common aggregations are mean, median, count, min and max.",
+            "score": 3.23
+          },
+          {
+            "n": 5,
+            "id": "05-overfitting-and-validation#how-to-reduce-overfitting",
+            "title": "Lesson 5 - Overfitting and cross-validation > How to reduce overfitting",
+            "text": "Common remedies are collecting more data, using a simpler model, regularization (L1 or L2 penalties on the weights), early stopping, and for neural networks dropout and data augmentation.",
+            "score": 3.18
+          }
+        ]
+      },
+      {
+        "id": "q02",
+        "question": "What is data leakage and how does scaling before splitting cause it?",
+        "ok": true,
+        "answer": "Data leakage occurs when information from the test set leaks into the training set, making the model appear to perform better than it actually will [1]. Scaling before splitting causes leakage because the training set learns the test set’s statistics—like its mean or standard deviation—during scaling [1]. This means the model is trained on data it shouldn’t see, leading to overly optimistic performance estimates [1].",
+        "status": "answered",
+        "citations": [
+          "04-model-evaluation#data-leakage"
+        ],
+        "queries": [
+          "What is data leakage in machine learning?",
+          "How does scaling data before train-test split cause data leakage?"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "04-model-evaluation#data-leakage",
+            "title": "Lesson 4 - Evaluating a model > Data leakage",
+            "text": "Leakage happens when information from the test set reaches training. A classic example is scaling or imputing the whole dataset before splitting: the training set then knows the mean of the test set. Another example is having the same patient in both sets. Leakage makes results look better than they will be in practice.",
+            "score": 12.21
+          },
+          {
+            "n": 2,
+            "id": "04-model-evaluation#train-and-test-split",
+            "title": "Lesson 4 - Evaluating a model > Train and test split",
+            "text": "A model must be evaluated on data it did not see during training. The usual first step is to split the data into a training set (often 70 to 80 percent) and a test set. The test set is used only once, at the end, to estimate performance on new data.",
+            "score": 10.77
+          },
+          {
+            "n": 3,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 5.7
+          },
+          {
+            "n": 4,
+            "id": "05-overfitting-and-validation#choosing-hyperparameters",
+            "title": "Lesson 5 - Overfitting and cross-validation > Choosing hyperparameters",
+            "text": "Hyperparameters, such as tree depth or learning rate, are chosen with cross-validation on the training data only. If the test set is used to pick hyperparameters it stops being an honest estimate of performance.",
+            "score": 2.93
+          },
+          {
+            "n": 5,
+            "id": "03-descriptive-statistics#outliers",
+            "title": "Lesson 3 - Descriptive statistics > Outliers",
+            "text": "A common rule marks a value as an outlier when it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR. An outlier is not automatically an error: check whether it is a measurement problem or a real extreme case before removing it.",
+            "score": 2.07
+          }
+        ]
+      },
+      {
+        "id": "q03",
+        "question": "Is accuracy a good metric when 95% of exams are normal?",
+        "ok": true,
+        "answer": "No, accuracy is not a good metric when 95% of exams are normal because it can be misleading [1]. A model that always predicts \"normal\" would have 95% accuracy but fail to detect actual abnormalities [1]. In imbalanced datasets, accuracy does not reflect the model's ability to identify rare positive cases [1]. Metrics like precision, recall, or F1 score are better for evaluating such models [1].",
+        "status": "answered",
+        "citations": [
+          "04-model-evaluation#metrics-for-classification"
+        ],
+        "queries": [
+          "What is accuracy in the context of exam evaluation?",
+          "How does the distribution of exam types affect accuracy as a metric?",
+          "Is accuracy a reliable metric when 95% of exams are normal?"
+        ],
+        "rewrites": 1,
+        "sources": [
+          {
+            "n": 1,
+            "id": "04-model-evaluation#metrics-for-classification",
+            "title": "Lesson 4 - Evaluating a model > Metrics for classification",
+            "text": "Accuracy is the fraction of correct predictions, but it is misleading when classes are imbalanced: if 95 percent of exams are normal, a model that always says normal has 95 percent accuracy. Precision is the fraction of predicted positives that are truly positive. Recall (sensitivity) is the fraction of real positives that the model finds. The F1 score is the harmonic mean of precision and recall.",
+            "score": 12.63
+          },
+          {
+            "n": 2,
+            "id": "01-python-for-data#variables-and-types",
+            "title": "Lesson 1 - Python for data analysis > Variables and types",
+            "text": "A variable is a name that points to a value. The basic types are int (whole numbers), float (decimal numbers), str (text) and bool (True or False). Python is dynamically typed: the type belongs to the value, not to the variable, so `x = 3` and later `x = \"three\"` is allowed.",
+            "score": 3.78
+          },
+          {
+            "n": 3,
+            "id": "02-pandas#dataframes",
+            "title": "Lesson 2 - Working with tables in pandas > DataFrames",
+            "text": "A DataFrame is a table with labeled rows and columns. Each column is a Series and has a single type. You usually create one by reading a file: `df = pd.read_csv(\"exams.csv\")`. Use `df.head()` to see the first rows and `df.info()` to check column types and missing values.",
+            "score": 2.14
+          },
+          {
+            "n": 4,
+            "id": "05-overfitting-and-validation#grouped-and-temporal-validation",
+            "title": "Lesson 5 - Overfitting and cross-validation > Grouped and temporal validation",
+            "text": "When observations are not independent, the split must respect the structure. If a patient has several exams, use grouped cross-validation so the same patient is never in training and validation at the same time. For time series, always validate on a period that comes after the training period; random splits leak information from the future.",
+            "score": 1.67
+          }
+        ]
+      },
+      {
+        "id": "q04",
+        "question": "How does 5-fold cross-validation work?",
+        "ok": true,
+        "answer": "In 5-fold cross-validation, the data is split into 5 parts [1]. The model is trained 5 times, each time leaving one part out for validation [1]. The k scores from the 5 validations are averaged to get a final performance estimate [1]. With k = 5, every observation is used four times for training and once for validation [1]. The spread of the 5 scores also shows how stable the model is [1].",
+        "status": "answered",
+        "citations": [
+          "05-overfitting-and-validation#k-fold-cross-validation"
+        ],
+        "queries": [
+          "What is cross-validation?",
+          "How does 5-fold cross-validation divide the data?",
+          "What is the purpose of using 5-fold cross-validation?"
+        ],
+        "rewrites": 1,
+        "sources": [
+          {
+            "n": 1,
+            "id": "05-overfitting-and-validation#k-fold-cross-validation",
+            "title": "Lesson 5 - Overfitting and cross-validation > K-fold cross-validation",
+            "text": "In k-fold cross-validation the data is split into k parts. The model is trained k times, each time leaving one part out for validation, and the k scores are averaged. With k = 5 every observation is used four times for training and once for validation. The spread of the k scores also shows how stable the model is.",
+            "score": 10.74
+          },
+          {
+            "n": 2,
+            "id": "05-overfitting-and-validation#grouped-and-temporal-validation",
+            "title": "Lesson 5 - Overfitting and cross-validation > Grouped and temporal validation",
+            "text": "When observations are not independent, the split must respect the structure. If a patient has several exams, use grouped cross-validation so the same patient is never in training and validation at the same time. For time series, always validate on a period that comes after the training period; random splits leak information from the future.",
+            "score": 4.38
+          },
+          {
+            "n": 3,
+            "id": "05-overfitting-and-validation#choosing-hyperparameters",
+            "title": "Lesson 5 - Overfitting and cross-validation > Choosing hyperparameters",
+            "text": "Hyperparameters, such as tree depth or learning rate, are chosen with cross-validation on the training data only. If the test set is used to pick hyperparameters it stops being an honest estimate of performance.",
+            "score": 4.24
+          }
+        ]
+      },
+      {
+        "id": "q05",
+        "question": "A patient has several exams. How should I split the data?",
+        "ok": true,
+        "answer": "If a patient has several exams, use grouped cross-validation so the same patient is never in both the training and validation sets at the same time [1]. This ensures that the data split respects the structure of repeated exams for each patient [1].",
+        "status": "answered",
+        "citations": [
+          "05-overfitting-and-validation#grouped-and-temporal-validation"
+        ],
+        "queries": [
+          "A patient has several exams. How should I split the data?"
+        ],
+        "rewrites": 1,
+        "sources": [
+          {
+            "n": 1,
+            "id": "05-overfitting-and-validation#grouped-and-temporal-validation",
+            "title": "Lesson 5 - Overfitting and cross-validation > Grouped and temporal validation",
+            "text": "When observations are not independent, the split must respect the structure. If a patient has several exams, use grouped cross-validation so the same patient is never in training and validation at the same time. For time series, always validate on a period that comes after the training period; random splits leak information from the future.",
+            "score": 9.09
+          },
+          {
+            "n": 2,
+            "id": "04-model-evaluation#train-and-test-split",
+            "title": "Lesson 4 - Evaluating a model > Train and test split",
+            "text": "A model must be evaluated on data it did not see during training. The usual first step is to split the data into a training set (often 70 to 80 percent) and a test set. The test set is used only once, at the end, to estimate performance on new data.",
+            "score": 3.6
+          },
+          {
+            "n": 3,
+            "id": "02-pandas#dataframes",
+            "title": "Lesson 2 - Working with tables in pandas > DataFrames",
+            "text": "A DataFrame is a table with labeled rows and columns. Each column is a Series and has a single type. You usually create one by reading a file: `df = pd.read_csv(\"exams.csv\")`. Use `df.head()` to see the first rows and `df.info()` to check column types and missing values.",
+            "score": 3.56
+          }
+        ]
+      },
+      {
+        "id": "q06",
+        "question": "How do I count missing values per column in a DataFrame?",
+        "ok": true,
+        "answer": "Use `df.isna().sum()` to count missing values per column [1].",
+        "status": "answered",
+        "citations": [
+          "02-pandas#missing-values"
+        ],
+        "queries": [
+          "How to check for missing values in a pandas DataFrame",
+          "How to count missing values per column in pandas",
+          "Pandas DataFrame method to count null values"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "02-pandas#missing-values",
+            "title": "Lesson 2 - Working with tables in pandas > Missing values",
+            "text": "Missing values appear as NaN. `df.isna().sum()` counts them per column. You can drop rows with `dropna()` or fill values with `fillna()`. Dropping is simple but throws away information; filling with the median is a common default for skewed numeric columns. Always record which choice you made, because it changes the results.",
+            "score": 9.5
+          },
+          {
+            "n": 2,
+            "id": "02-pandas#dataframes",
+            "title": "Lesson 2 - Working with tables in pandas > DataFrames",
+            "text": "A DataFrame is a table with labeled rows and columns. Each column is a Series and has a single type. You usually create one by reading a file: `df = pd.read_csv(\"exams.csv\")`. Use `df.head()` to see the first rows and `df.info()` to check column types and missing values.",
+            "score": 8.03
+          },
+          {
+            "n": 3,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 2.93
+          },
+          {
+            "n": 4,
+            "id": "02-pandas#grouping-and-aggregation",
+            "title": "Lesson 2 - Working with tables in pandas > Grouping and aggregation",
+            "text": "`groupby` splits the table into groups, applies a function and combines the result. For example `df.groupby(\"sex\")[\"weight\"].mean()` returns the mean weight for each sex. Common aggregations are mean, median, count, min and max.",
+            "score": 2.89
+          }
+        ]
+      },
+      {
+        "id": "q07",
+        "question": "What is the difference between a list and a dictionary?",
+        "ok": true,
+        "answer": "A list keeps items in order and can be changed, like `heights = [1.62, 1.75, 1.80]`, where indexing starts at zero [1]. A dictionary maps keys to values, like `patient = {\"id\": 7, \"age\": 54}`, and is used when you look up items by name [1]. Use a list when order matters, and a dictionary when you need to find values by a key name [1].",
+        "status": "answered",
+        "citations": [
+          "01-python-for-data#lists-and-dictionaries"
+        ],
+        "queries": [
+          "What is a list in programming?",
+          "What is a dictionary in programming?",
+          "How do lists and dictionaries differ in structure and usage?"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "01-python-for-data#lists-and-dictionaries",
+            "title": "Lesson 1 - Python for data analysis > Lists and dictionaries",
+            "text": "A list keeps items in order and can be changed: `heights = [1.62, 1.75, 1.80]`. Indexing starts at zero, so `heights[0]` is the first item. A dictionary maps keys to values: `patient = {\"id\": 7, \"age\": 54}`. Use a list when order matters and a dictionary when you look things up by name.",
+            "score": 7.8
+          },
+          {
+            "n": 2,
+            "id": "03-descriptive-statistics#spread",
+            "title": "Lesson 3 - Descriptive statistics > Spread",
+            "text": "Variance measures how far values are from the mean, on average, in squared units. The standard deviation is the square root of the variance, so it is in the same unit as the data. The interquartile range (IQR) is the difference between the 75th and the 25th percentiles and, like the median, is robust to outliers.",
+            "score": 4.31
+          },
+          {
+            "n": 3,
+            "id": "04-model-evaluation#metrics-for-regression",
+            "title": "Lesson 4 - Evaluating a model > Metrics for regression",
+            "text": "The mean absolute error (MAE) is the average absolute difference between prediction and truth, in the unit of the target. The root mean squared error (RMSE) penalizes large errors more. R squared tells how much of the variance the model explains compared with always predicting the mean.",
+            "score": 4.02
+          },
+          {
+            "n": 4,
+            "id": "05-overfitting-and-validation#grouped-and-temporal-validation",
+            "title": "Lesson 5 - Overfitting and cross-validation > Grouped and temporal validation",
+            "text": "When observations are not independent, the split must respect the structure. If a patient has several exams, use grouped cross-validation so the same patient is never in training and validation at the same time. For time series, always validate on a period that comes after the training period; random splits leak information from the future.",
+            "score": 2.51
+          }
+        ]
+      },
+      {
+        "id": "q08",
+        "question": "How can I tell if my model is overfitting and what can I do about it?",
+        "ok": true,
+        "answer": "You can tell if your model is overfitting when there is a large gap between training and validation performance—very low training error and much higher validation error [3]. To reduce overfitting, you can collect more data, use a simpler model, apply regularization (like L1 or L2 penalties), use early stopping, or add dropout and data augmentation for neural networks [1].",
+        "status": "answered",
+        "citations": [
+          "05-overfitting-and-validation#how-to-reduce-overfitting",
+          "05-overfitting-and-validation#overfitting"
+        ],
+        "queries": [
+          "What is overfitting in machine learning models?",
+          "How to detect overfitting in a model?",
+          "Techniques to prevent or reduce overfitting in machine learning"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "05-overfitting-and-validation#how-to-reduce-overfitting",
+            "title": "Lesson 5 - Overfitting and cross-validation > How to reduce overfitting",
+            "text": "Common remedies are collecting more data, using a simpler model, regularization (L1 or L2 penalties on the weights), early stopping, and for neural networks dropout and data augmentation.",
+            "score": 7.92
+          },
+          {
+            "n": 2,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 5.29
+          },
+          {
+            "n": 3,
+            "id": "05-overfitting-and-validation#overfitting",
+            "title": "Lesson 5 - Overfitting and cross-validation > Overfitting",
+            "text": "A model overfits when it learns the noise of the training data instead of the general pattern. The sign is a large gap between training and validation performance: very low training error and much higher validation error. Underfitting is the opposite: the model is too simple and performs badly on both.",
+            "score": 4.21
+          }
+        ]
+      },
+      {
+        "id": "q09",
+        "question": "What rule is used to flag outliers with the IQR?",
+        "ok": true,
+        "answer": "A value is flagged as an outlier if it is below Q1 - 1.5 × IQR or above Q3 + 1.5 × IQR [1]. This rule uses the interquartile range to identify extreme values that lie far from the middle 50% of the data [1].",
+        "status": "answered",
+        "citations": [
+          "03-descriptive-statistics#outliers"
+        ],
+        "queries": [
+          "What is the interquartile range (IQR)",
+          "How are outliers defined using IQR",
+          "What rule uses IQR to identify outliers"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "03-descriptive-statistics#outliers",
+            "title": "Lesson 3 - Descriptive statistics > Outliers",
+            "text": "A common rule marks a value as an outlier when it is below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR. An outlier is not automatically an error: check whether it is a measurement problem or a real extreme case before removing it.",
+            "score": 8.97
+          },
+          {
+            "n": 2,
+            "id": "03-descriptive-statistics#spread",
+            "title": "Lesson 3 - Descriptive statistics > Spread",
+            "text": "Variance measures how far values are from the mean, on average, in squared units. The standard deviation is the square root of the variance, so it is in the same unit as the data. The interquartile range (IQR) is the difference between the 75th and the 25th percentiles and, like the median, is robust to outliers.",
+            "score": 8.22
+          },
+          {
+            "n": 3,
+            "id": "03-descriptive-statistics#correlation",
+            "title": "Lesson 3 - Descriptive statistics > Correlation",
+            "text": "Pearson correlation measures the strength of a linear relationship and goes from -1 to 1. Spearman correlation uses ranks and captures monotonic relationships that are not linear. Correlation does not imply causation: two variables can move together because a third variable affects both.",
+            "score": 2.89
+          },
+          {
+            "n": 4,
+            "id": "01-python-for-data#loops-and-functions",
+            "title": "Lesson 1 - Python for data analysis > Loops and functions",
+            "text": "A for loop repeats a block for each item: `for h in heights: print(h)`. A function packages code you want to reuse. It is defined with `def`, receives parameters and returns a value with `return`. Small functions with clear names make analysis easier to test and to read.",
+            "score": 2.85
+          },
+          {
+            "n": 5,
+            "id": "05-overfitting-and-validation#choosing-hyperparameters",
+            "title": "Lesson 5 - Overfitting and cross-validation > Choosing hyperparameters",
+            "text": "Hyperparameters, such as tree depth or learning rate, are chosen with cross-validation on the training data only. If the test set is used to pick hyperparameters it stops being an honest estimate of performance.",
+            "score": 2.07
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "question": "Difference between MAE and RMSE?",
+        "ok": true,
+        "answer": "The mean absolute error (MAE) is the average of the absolute differences between predictions and true values [1]. The root mean squared error (RMSE) is similar but squares the errors before averaging, which means it penalizes large errors more than MAE [1]. Both are used to measure prediction accuracy, but RMSE gives more weight to bigger errors [1].",
+        "status": "answered",
+        "citations": [
+          "04-model-evaluation#metrics-for-regression"
+        ],
+        "queries": [
+          "What is MAE in machine learning?",
+          "What is RMSE in machine learning?",
+          "How do MAE and RMSE differ in measuring model performance?"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "04-model-evaluation#metrics-for-regression",
+            "title": "Lesson 4 - Evaluating a model > Metrics for regression",
+            "text": "The mean absolute error (MAE) is the average absolute difference between prediction and truth, in the unit of the target. The root mean squared error (RMSE) penalizes large errors more. R squared tells how much of the variance the model explains compared with always predicting the mean.",
+            "score": 9.5
+          },
+          {
+            "n": 2,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 5.29
+          },
+          {
+            "n": 3,
+            "id": "03-descriptive-statistics#spread",
+            "title": "Lesson 3 - Descriptive statistics > Spread",
+            "text": "Variance measures how far values are from the mean, on average, in squared units. The standard deviation is the square root of the variance, so it is in the same unit as the data. The interquartile range (IQR) is the difference between the 75th and the 25th percentiles and, like the median, is robust to outliers.",
+            "score": 4.31
+          },
+          {
+            "n": 4,
+            "id": "05-overfitting-and-validation#overfitting",
+            "title": "Lesson 5 - Overfitting and cross-validation > Overfitting",
+            "text": "A model overfits when it learns the noise of the training data instead of the general pattern. The sign is a large gap between training and validation performance: very low training error and much higher validation error. Underfitting is the opposite: the model is too simple and performs badly on both.",
+            "score": 2.88
+          },
+          {
+            "n": 5,
+            "id": "05-overfitting-and-validation#choosing-hyperparameters",
+            "title": "Lesson 5 - Overfitting and cross-validation > Choosing hyperparameters",
+            "text": "Hyperparameters, such as tree depth or learning rate, are chosen with cross-validation on the training data only. If the test set is used to pick hyperparameters it stops being an honest estimate of performance.",
+            "score": 2.49
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "question": "Why are NumPy operations faster than Python loops?",
+        "ok": true,
+        "answer": "NumPy operations are faster than Python loops because they use vectorized operations that work on entire arrays at once, without needing Python to loop through each element [1]. This means tasks like multiplying every element by 2 are done in a single command, which is much faster than writing a loop to do the same thing one element at a time [1]. This speed comes from how NumPy operates directly on memory blocks, avoiding slow Python-level loops [1].",
+        "status": "answered",
+        "citations": [
+          "01-python-for-data#numpy-arrays"
+        ],
+        "queries": [
+          "How does NumPy optimize array operations for speed?",
+          "What is the difference between Python loops and NumPy vectorized operations?",
+          "How do compiled C implementations in NumPy improve performance over Python loops?"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "01-python-for-data#numpy-arrays",
+            "title": "Lesson 1 - Python for data analysis > NumPy arrays",
+            "text": "A NumPy array stores numbers of the same type in a contiguous block of memory. Operations are vectorized: `arr * 2` multiplies every element without a Python loop, which is usually tens of times faster. Prefer vectorized operations over explicit loops when working with numbers.",
+            "score": 15.75
+          },
+          {
+            "n": 2,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 5.54
+          },
+          {
+            "n": 3,
+            "id": "03-descriptive-statistics#spread",
+            "title": "Lesson 3 - Descriptive statistics > Spread",
+            "text": "Variance measures how far values are from the mean, on average, in squared units. The standard deviation is the square root of the variance, so it is in the same unit as the data. The interquartile range (IQR) is the difference between the 75th and the 25th percentiles and, like the median, is robust to outliers.",
+            "score": 4.31
+          },
+          {
+            "n": 4,
+            "id": "01-python-for-data#loops-and-functions",
+            "title": "Lesson 1 - Python for data analysis > Loops and functions",
+            "text": "A for loop repeats a block for each item: `for h in heights: print(h)`. A function packages code you want to reuse. It is defined with `def`, receives parameters and returns a value with `return`. Small functions with clear names make analysis easier to test and to read.",
+            "score": 3.25
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "question": "Does correlation between two variables prove that one causes the other?",
+        "ok": false,
+        "answer": "I could not find this in the course material, so I'd rather not guess. Try rephrasing, or ask your instructor.",
+        "status": "abstained",
+        "citations": [],
+        "queries": [
+          "What does correlation mean in statistics",
+          "Can correlation imply causation",
+          "What is the difference between correlation and causation"
+        ],
+        "rewrites": 2,
+        "sources": [
+          {
+            "n": 1,
+            "id": "03-descriptive-statistics#correlation",
+            "title": "Lesson 3 - Descriptive statistics > Correlation",
+            "text": "Pearson correlation measures the strength of a linear relationship and goes from -1 to 1. Spearman correlation uses ranks and captures monotonic relationships that are not linear. Correlation does not imply causation: two variables can move together because a third variable affects both.",
+            "score": 11.23
+          },
+          {
+            "n": 2,
+            "id": "03-descriptive-statistics#spread",
+            "title": "Lesson 3 - Descriptive statistics > Spread",
+            "text": "Variance measures how far values are from the mean, on average, in squared units. The standard deviation is the square root of the variance, so it is in the same unit as the data. The interquartile range (IQR) is the difference between the 75th and the 25th percentiles and, like the median, is robust to outliers.",
+            "score": 4.31
+          },
+          {
+            "n": 3,
+            "id": "04-model-evaluation#metrics-for-regression",
+            "title": "Lesson 4 - Evaluating a model > Metrics for regression",
+            "text": "The mean absolute error (MAE) is the average absolute difference between prediction and truth, in the unit of the target. The root mean squared error (RMSE) penalizes large errors more. R squared tells how much of the variance the model explains compared with always predicting the mean.",
+            "score": 4.02
+          },
+          {
+            "n": 4,
+            "id": "01-python-for-data#variables-and-types",
+            "title": "Lesson 1 - Python for data analysis > Variables and types",
+            "text": "A variable is a name that points to a value. The basic types are int (whole numbers), float (decimal numbers), str (text) and bool (True or False). Python is dynamically typed: the type belongs to the value, not to the variable, so `x = 3` and later `x = \"three\"` is allowed.",
+            "score": 3.25
+          },
+          {
+            "n": 5,
+            "id": "02-pandas#joining-tables",
+            "title": "Lesson 2 - Working with tables in pandas > Joining tables",
+            "text": "`pd.merge(left, right, on=\"patient_id\")` combines two tables using a key column. The `how` argument controls which rows are kept: inner keeps only matching keys, left keeps every row of the left table. Check the number of rows before and after a merge to catch duplicated keys.",
+            "score": 2.06
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "question": "What does an inner join keep when merging two tables?",
+        "ok": true,
+        "answer": "An inner join keeps only the rows that have matching keys in both tables [1].",
+        "status": "answered",
+        "citations": [
+          "02-pandas#joining-tables"
+        ],
+        "queries": [
+          "What does an inner join return in a database query?",
+          "What rows are included in an inner join between two tables?",
+          "What data is preserved in an inner join operation?"
+        ],
+        "rewrites": 0,
+        "sources": [
+          {
+            "n": 1,
+            "id": "02-pandas#joining-tables",
+            "title": "Lesson 2 - Working with tables in pandas > Joining tables",
+            "text": "`pd.merge(left, right, on=\"patient_id\")` combines two tables using a key column. The `how` argument controls which rows are kept: inner keeps only matching keys, left keeps every row of the left table. Check the number of rows before and after a merge to catch duplicated keys.",
+            "score": 10.3
+          },
+          {
+            "n": 2,
+            "id": "01-python-for-data#loops-and-functions",
+            "title": "Lesson 1 - Python for data analysis > Loops and functions",
+            "text": "A for loop repeats a block for each item: `for h in heights: print(h)`. A function packages code you want to reuse. It is defined with `def`, receives parameters and returns a value with `return`. Small functions with clear names make analysis easier to test and to read.",
+            "score": 2.85
+          },
+          {
+            "n": 3,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 2.35
+          },
+          {
+            "n": 4,
+            "id": "03-descriptive-statistics#correlation",
+            "title": "Lesson 3 - Descriptive statistics > Correlation",
+            "text": "Pearson correlation measures the strength of a linear relationship and goes from -1 to 1. Spearman correlation uses ranks and captures monotonic relationships that are not linear. Correlation does not imply causation: two variables can move together because a third variable affects both.",
+            "score": 2.32
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "question": "Can I use the test set to choose the tree depth?",
+        "ok": true,
+        "answer": "No, you should not use the test set to choose the tree depth because it would introduce data leakage and stop the test set from being an honest estimate of performance [1]. Using the test set for selection means the model has seen data it was supposed to evaluate on, which biases results [2]. This violates the principle that the test set must be used only once at the end to assess performance on unseen data [2].",
+        "status": "answered",
+        "citations": [
+          "05-overfitting-and-validation#choosing-hyperparameters",
+          "04-model-evaluation#train-and-test-split"
+        ],
+        "queries": [
+          "Is it acceptable to use the test set for hyperparameter tuning like tree depth?",
+          "What is the correct way to select tree depth in a decision tree model?",
+          "Why should the test set not be used for model selection?"
+        ],
+        "rewrites": 1,
+        "sources": [
+          {
+            "n": 1,
+            "id": "05-overfitting-and-validation#choosing-hyperparameters",
+            "title": "Lesson 5 - Overfitting and cross-validation > Choosing hyperparameters",
+            "text": "Hyperparameters, such as tree depth or learning rate, are chosen with cross-validation on the training data only. If the test set is used to pick hyperparameters it stops being an honest estimate of performance.",
+            "score": 10.03
+          },
+          {
+            "n": 2,
+            "id": "04-model-evaluation#train-and-test-split",
+            "title": "Lesson 4 - Evaluating a model > Train and test split",
+            "text": "A model must be evaluated on data it did not see during training. The usual first step is to split the data into a training set (often 70 to 80 percent) and a test set. The test set is used only once, at the end, to estimate performance on new data.",
+            "score": 9.37
+          },
+          {
+            "n": 3,
+            "id": "04-model-evaluation#data-leakage",
+            "title": "Lesson 4 - Evaluating a model > Data leakage",
+            "text": "Leakage happens when information from the test set reaches training. A classic example is scaling or imputing the whole dataset before splitting: the training set then knows the mean of the test set. Another example is having the same patient in both sets. Leakage makes results look better than they will be in practice.",
+            "score": 5.02
+          },
+          {
+            "n": 4,
+            "id": "02-pandas#selecting-data",
+            "title": "Lesson 2 - Working with tables in pandas > Selecting data",
+            "text": "Select a column with `df[\"age\"]` and several columns with `df[[\"age\", \"weight\"]]`. Filter rows with a boolean condition: `df[df[\"age\"] > 60]`. Use `.loc` to select by label and `.iloc` to select by position.",
+            "score": 4.86
+          },
+          {
+            "n": 5,
+            "id": "04-model-evaluation#metrics-for-classification",
+            "title": "Lesson 4 - Evaluating a model > Metrics for classification",
+            "text": "Accuracy is the fraction of correct predictions, but it is misleading when classes are imbalanced: if 95 percent of exams are normal, a model that always says normal has 95 percent accuracy. Precision is the fraction of predicted positives that are truly positive. Recall (sensitivity) is the fraction of real positives that the model finds. The F1 score is the harmonic mean of precision and recall.",
+            "score": 3.43
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "question": "How do I train a transformer with LoRA on a GPU cluster?",
+        "ok": true,
+        "answer": "I could not find this in the course material, so I'd rather not guess. Try rephrasing, or ask your instructor.",
+        "status": "abstained",
+        "citations": [],
+        "queries": [
+          "What is LoRA in the context of transformer models?",
+          "How to set up a GPU cluster for machine learning?",
+          "How to apply LoRA fine-tuning to a transformer model on a GPU cluster?"
+        ],
+        "rewrites": 2,
+        "sources": [
+          {
+            "n": 1,
+            "id": "01-python-for-data#why-python",
+            "title": "Lesson 1 - Python for data analysis > Why Python",
+            "text": "Python is the most common language for data work because the same code can load a spreadsheet, clean it, fit a model and draw a chart. The core libraries are NumPy for arrays, pandas for tables, Matplotlib for plots and scikit-learn for machine learning.",
+            "score": 5.29
+          },
+          {
+            "n": 2,
+            "id": "05-overfitting-and-validation#choosing-hyperparameters",
+            "title": "Lesson 5 - Overfitting and cross-validation > Choosing hyperparameters",
+            "text": "Hyperparameters, such as tree depth or learning rate, are chosen with cross-validation on the training data only. If the test set is used to pick hyperparameters it stops being an honest estimate of performance.",
+            "score": 4.56
+          },
+          {
+            "n": 3,
+            "id": "04-model-evaluation#train-and-test-split",
+            "title": "Lesson 4 - Evaluating a model > Train and test split",
+            "text": "A model must be evaluated on data it did not see during training. The usual first step is to split the data into a training set (often 70 to 80 percent) and a test set. The test set is used only once, at the end, to estimate performance on new data.",
+            "score": 3.79
+          },
+          {
+            "n": 4,
+            "id": "05-overfitting-and-validation#overfitting",
+            "title": "Lesson 5 - Overfitting and cross-validation > Overfitting",
+            "text": "A model overfits when it learns the noise of the training data instead of the general pattern. The sign is a large gap between training and validation performance: very low training error and much higher validation error. Underfitting is the opposite: the model is too simple and performs badly on both.",
+            "score": 1.03
+          }
+        ]
+      }
+    ]
+  }
+}
