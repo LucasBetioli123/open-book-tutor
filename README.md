@@ -1,8 +1,15 @@
-# Study Assistant Agents
+# Open Book Tutor
 
-A multi-agent assistant that answers student questions **only from the course material**, cites every
-sentence, and says "I don't know" instead of guessing. Built with LangGraph, traced with LangSmith and
-exposed as an MCP server so other tools (Claude Desktop, an IDE, another agent) can use it.
+[![ci](https://github.com/LucasBetioli123/open-book-tutor/actions/workflows/ci.yml/badge.svg)](https://github.com/LucasBetioli123/open-book-tutor/actions/workflows/ci.yml)
+
+**A tutor that only answers what the course says, and shows the page.** Four agents plan, search, write and review
+each answer. Every sentence carries its source, and when the course doesn't cover the question, the tutor says so
+instead of guessing.
+
+![Open Book Tutor: a question, the answer with numbered citations and the course sections it came from](docs/screen.png)
+
+Built with LangGraph, ready for LangSmith tracing and exposed as an MCP server, so other tools (Claude Desktop, an IDE,
+another agent) can use it.
 
 The course in `course/` is an introductory data science module (Python, pandas, descriptive statistics,
 model evaluation, validation). Swap it for any set of Markdown lessons.
@@ -33,11 +40,12 @@ flowchart LR
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest -q                                             # 9 tests, no LLM needed (scripted model)
+pytest -q                                             # 10 tests, no LLM needed (scripted model)
 
 # with any OpenAI-compatible model (Ollama by default)
-ollama pull qwen3:4b
-python -m study_assistant "Why is accuracy misleading with imbalanced classes?"
+ollama pull qwen3:4b-instruct
+python -m study_assistant.web                         # the screen above, on http://localhost:8010
+python -m study_assistant "Why is accuracy misleading with imbalanced classes?"     # or in the terminal
 ```
 
 Environment variables: `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `LLM_MODEL`. Set `LANGSMITH_TRACING=true` and
@@ -57,16 +65,23 @@ Tools: `search_course(query, k)` and `ask_course(question)`. Example Claude Desk
 
 ## Evaluation
 
-`evals/questions.yaml` has 15 questions with the sections that hold each answer, plus one out-of-scope question
-that must be refused.
+`evals/questions.yaml` has 15 questions: 14 with the sections that hold the answer, and one out of scope that must be
+refused.
 
 ```bash
 python evals/run_eval.py             # retrieval: hit@1, hit@3, hit@5, MRR
 python evals/run_eval.py --answers   # full graph: right section cited, abstains when it should
 ```
 
-Current retrieval on this course: hit@1 = 1.0 and MRR = 1.0 over 14 answerable questions. The corpus is small,
-so the answer-level evaluation (`--answers`) is the more informative number when changing models or prompts.
+Measured with `qwen3:4b-instruct`, a 4-billion-parameter model running on a laptop through Ollama:
+
+| What was checked | Result |
+|---|---|
+| Right section among the results, first position (14 questions) | 14 of 14 |
+| Full answer citing the right section, or refusing when it should (15 questions) | **14 of 15** |
+
+The miss was a refusal: "Does correlation prove causation?" is in lesson 3, but the reviewer rejected both drafts and
+the tutor gave up. It failed on the safe side: the 13 answers it did give hold up when read against the lessons.
 
 ## Tests
 

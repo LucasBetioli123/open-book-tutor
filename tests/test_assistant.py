@@ -2,6 +2,9 @@ import importlib.util
 import json
 import os
 import sys
+import threading
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 import pytest
@@ -12,6 +15,7 @@ from mcp.client.stdio import stdio_client
 from study_assistant.graph import ABSTAIN, ask, build_graph, check_citations
 from study_assistant.retrieval import CourseIndex, load_course
 from study_assistant.scripted_llm import ScriptedChatModel
+from study_assistant.web import make_server
 
 
 @pytest.fixture(scope="module")
@@ -98,3 +102,25 @@ async def test_mcp_search_tool():
             assert names == {"search_course", "ask_course"}
             res = await session.call_tool("search_course", {"query": "k-fold cross-validation", "k": 1})
             assert json.loads(res.content[0].text)["id"] == "05-overfitting-and-validation#k-fold-cross-validation"
+
+
+def test_web_page_answers_with_sources(index):
+    llm = model('["overfitting"]', "Overfitting is learning noise [1].", '{"supported": true, "problem": ""}')
+    server = make_server(build_graph(llm, index), port=0)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_port}"
+
+    def post(body):
+        return urllib.request.urlopen(urllib.request.Request(f"{url}/ask", data=body))
+
+    try:
+        assert b"Open Book" in urllib.request.urlopen(url).read()
+        out = json.load(post(b'{"question": "What is overfitting?"}'))
+        assert out["status"] == "answered" and out["sources"][0]["id"] == out["citations"][0]
+        for bad in (b'{"question": " "}', b"not json", b"[]"):
+            with pytest.raises(urllib.error.HTTPError, match="400"):
+                post(bad)
+        with pytest.raises(urllib.error.HTTPError, match="502"):  # the script is over: the model fails
+            post(b'{"question": "And underfitting?"}')
+    finally:
+        server.shutdown()

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,">
+<title>Open Book Tutor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400..600&display=swap">
+<style>
+:root{color-scheme:light;--board:#1f5f4e;--ink:#1d2321;--soft:#5a6662;--line:#d9e0dd;--mark:#dcff5a;--pen:#1c4fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--board);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;padding:26px max(3vw,14px) 48px;min-height:100vh}
+.wrap{max-width:1200px;margin:auto}
+header{color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:8px 28px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:36px;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+p{margin:0}
+form{display:flex;gap:10px}
+input,button{font:inherit;color:inherit}
+input{flex:1;min-height:54px;border:0;border-radius:8px;padding:0 18px;font-size:18px;background:#fff}
+form button{min-height:54px;padding:0 26px;border:0;border-radius:8px;background:var(--mark);font-weight:700;cursor:pointer}
+form button:hover{background:#c9ef3d}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--pen)}
+.try{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0 22px;color:#fff}
+.try button{background:none;border:0;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff80;cursor:pointer;text-align:left}
+.try button:hover{text-decoration-color:var(--mark)}
+.book{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-radius:6px;min-height:460px}
+.page{padding:34px 40px 40px}
+.page+.page{border-left:1px solid var(--line);background:linear-gradient(90deg,#eef2f0,#fff 34px)}
+h2{font-size:24px;line-height:1.25;margin:0 0 16px;letter-spacing:-.01em}
+.answer{font-size:19px;line-height:1.65;white-space:pre-wrap;max-width:60ch}
+.answer a{font-weight:700;color:var(--ink);background:var(--mark);text-decoration:none;padding:1px 6px;border-radius:4px;font-size:15px}
+.how{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.how li{margin-bottom:3px}.how ol{margin:0;padding-left:20px}
+.source{font-family:Literata,Georgia,serif;font-size:16px;line-height:1.6;padding:2px 0 22px 38px;position:relative;scroll-margin:20px}
+.source b{font:700 15px/1.4 Figtree,sans-serif;display:block;margin-bottom:4px}
+.source span{position:absolute;left:0;top:0;font:700 17px/1.4 Figtree,sans-serif}
+.source mark{background:var(--mark);color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 0}
+.source:not(.used){color:var(--soft)}
+.empty{color:var(--soft);max-width:44ch}
+@media(max-width:820px){.book{grid-template-columns:1fr;min-height:0}.page{padding:24px 20px}.page+.page{border-left:0;border-top:1px solid var(--line);background:#fff}form{flex-direction:column}input{flex:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header><h1>Open Book Tutor</h1><p>Answers from the course notes, or says it doesn't know.</p></header>
+<form id="ask"><input name="question" aria-label="Your question" required placeholder="Ask about the course" autocomplete="off"><button>Ask</button></form>
+<div class="try" id="try"></div>
+<main class="book" aria-live="polite">
+  <section class="page" id="left"><p class="empty">Ask a question. The answer shows up on this page and the notes it came from on the other, with the cited ones highlighted.</p></section>
+  <section class="page" id="right"></section>
+</main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const input = $("#ask input"), button = $("#ask button");
+
+$("#try").append(...["What is data leakage and how does scaling before splitting cause it?", "Is accuracy a good metric when 95% of exams are normal?",
+  "How do I train a transformer with LoRA on a GPU cluster?"].map(q => {
+  const b = el("button", q); b.onclick = () => { input.value = q; $("#ask").requestSubmit(); }; return b;
+}));
+
+function answer(text) {
+  const p = el("p", null, "answer");
+  for (const part of text.split(/(\[\d+\])/)) {
+    const n = part.match(/^\[(\d+)\]$/)?.[1];
+    if (n) { const a = el("a", n); a.href = `#s${n}`; a.title = `Source ${n}`; p.append(a); } else p.append(part);
+  }
+  return p;
+}
+
+$("#ask").onsubmit = async e => {
+  e.preventDefault();
+  const question = input.value.trim();
+  button.disabled = true; button.textContent = "Reading…";
+  $("#left").replaceChildren(el("h2", question), el("p", "Searching the notes, writing and checking the citations.", "empty"));
+  $("#right").replaceChildren();
+  try {
+    const r = await fetch("/ask", { method: "POST", body: JSON.stringify({ question }) }), out = await r.json();
+    if (!r.ok) throw new Error(out.error);
+    const how = el("ol"), sources = out.sources ?? [];
+    how.append(el("li", `Searched for: ${out.queries.join("; ")}`), el("li", `Found ${sources.length} passages in the notes`),
+      el("li", out.status === "answered" ? `Checked every sentence against its source${out.rewrites ? `, after ${out.rewrites} rewrite` : ""}` : "Could not back an answer with the notes, so it gave none"));
+    const box = el("div", null, "how"); box.append(how);
+    $("#left").replaceChildren(el("h2", question), answer(out.answer), box);
+    $("#right").replaceChildren(...sources.map(s => {
+      const used = out.citations.includes(s.id), a = el("article", null, used ? "source used" : "source");
+      a.id = `s${s.n}`;
+      a.append(el("span", s.n), el("b", s.title), used ? el("mark", s.text) : s.text);
+      return a;
+    }));
+  } catch (err) {
+    $("#left").replaceChildren(el("h2", question), el("p", `${err.message} Check that the model server is running and ask again.`, "empty"));
+  }
+  button.disabled = false; button.textContent = "Ask";
+};
+</script>
+</body>
+</html>

@@ -154,7 +154,7 @@ def build_graph(llm, index: CourseIndex, k_per_query: int = 3, max_sources: int 
 async def ask(graph, question: str) -> dict:
     state = await graph.ainvoke({"question": question},
                                 config={"run_name": "study-assistant", "tags": ["study-assistant"]})
-    return {k: state.get(k) for k in ("answer", "status", "citations", "queries", "rewrites")}
+    return {k: state.get(k) for k in ("answer", "status", "citations", "queries", "rewrites", "sources")}
 
 
 def make_llm():
@@ -162,6 +162,6 @@ def make_llm():
 
     from langchain_openai import ChatOpenAI
 
-    return ChatOpenAI(model=os.getenv("LLM_MODEL", "qwen3:4b"),
+    return ChatOpenAI(model=os.getenv("LLM_MODEL", "qwen3:4b-instruct"),
                       base_url=os.getenv("OPENAI_BASE_URL", "http://localhost:11434/v1"),
                       api_key=os.getenv("OPENAI_API_KEY", "ollama"), temperature=0)
